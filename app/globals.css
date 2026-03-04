@@ -66,71 +66,6 @@ body {
   background: radial-gradient(circle at 50% 35%, transparent 30%, rgba(0, 0, 0, 0.36) 100%);
 }
 
-.floating-particles {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.particle {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 9999px;
-  background: rgba(255, 216, 183, 0.28);
-  box-shadow: 0 0 18px rgba(255, 178, 130, 0.3);
-  animation: particleFloat 14s linear infinite;
-}
-
-.particle-1 {
-  left: 9%;
-  top: 18%;
-  animation-delay: 0s;
-}
-
-.particle-2 {
-  left: 22%;
-  top: 72%;
-  animation-delay: 1.8s;
-}
-
-.particle-3 {
-  left: 35%;
-  top: 32%;
-  animation-delay: 3.2s;
-}
-
-.particle-4 {
-  left: 52%;
-  top: 80%;
-  animation-delay: 1.2s;
-}
-
-.particle-5 {
-  left: 66%;
-  top: 26%;
-  animation-delay: 4.2s;
-}
-
-.particle-6 {
-  left: 78%;
-  top: 64%;
-  animation-delay: 2.7s;
-}
-
-.particle-7 {
-  left: 88%;
-  top: 38%;
-  animation-delay: 5.1s;
-}
-
-.particle-8 {
-  left: 44%;
-  top: 12%;
-  animation-delay: 6s;
-}
-
 main {
   position: relative;
   z-index: 1;
@@ -139,9 +74,8 @@ main {
 .ambient {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(70px);
+  filter: blur(56px);
   z-index: 0;
-  animation: floatOrb 13s ease-in-out infinite;
   opacity: 0.38;
 }
 
@@ -167,7 +101,6 @@ main {
   background: linear-gradient(145deg, var(--panel-bg), rgba(14, 14, 18, 0.75));
   border-radius: 1.35rem;
   padding: 1.15rem;
-  backdrop-filter: blur(8px);
   box-shadow:
     0 24px 50px rgba(0, 0, 0, 0.5),
     inset 0 0 0 1px rgba(255, 255, 255, 0.03);
@@ -182,24 +115,6 @@ main {
 .hero-panel {
   position: relative;
   overflow: hidden;
-}
-
-.hero-glint::before {
-  content: "";
-  position: absolute;
-  top: -70%;
-  left: -28%;
-  width: 36%;
-  height: 240%;
-  transform: rotate(14deg);
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0),
-    rgba(255, 214, 180, 0.17),
-    rgba(255, 255, 255, 0)
-  );
-  animation: heroSweep 10s ease-in-out infinite;
-  pointer-events: none;
 }
 
 .hero-panel::after {
@@ -309,7 +224,6 @@ main {
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(6, 7, 10, 0.6);
   padding: 0.9rem;
-  animation: cardBreathe 7s ease-in-out infinite;
 }
 
 .timeline-card h3 {
@@ -336,7 +250,6 @@ main {
   border: 1px solid rgba(255, 148, 148, 0.48);
   color: #ffb8b8;
   font-size: 0.83rem;
-  animation: stepGlow 3.8s ease-in-out infinite;
 }
 
 .scale-card {
@@ -347,7 +260,6 @@ main {
   border: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(9, 9, 12, 0.66);
   padding: 0.88rem 0.92rem;
-  animation: cardBreathe 8.6s ease-in-out infinite;
 }
 
 .scale-level {
@@ -402,7 +314,6 @@ main {
   border: 1px solid rgba(255, 255, 255, 0.13);
   background: rgba(7, 8, 11, 0.7);
   padding: 0.9rem;
-  animation: cardBreathe 10s ease-in-out infinite;
 }
 
 .tool-card h3 {
@@ -491,7 +402,6 @@ main {
   padding: 0.88rem;
   color: #d6dae1;
   line-height: 1.62;
-  animation: cardBreathe 9.5s ease-in-out infinite;
 }
 
 .video-card {
@@ -504,7 +414,6 @@ main {
 
 .video-card-hell {
   background: linear-gradient(160deg, rgba(60, 10, 10, 0.7), rgba(17, 5, 5, 0.84));
-  animation: emberPulse 8s ease-in-out infinite;
 }
 
 .video-card-paradise {
@@ -514,29 +423,6 @@ main {
   box-shadow:
     0 18px 35px rgba(0, 0, 0, 0.34),
     inset 0 0 0 1px rgba(255, 248, 216, 0.08);
-  animation: paradisePulse 7s ease-in-out infinite;
-}
-
-.video-card-paradise::after {
-  content: "";
-  position: absolute;
-  top: -40%;
-  left: -16%;
-  width: 50%;
-  height: 190%;
-  transform: rotate(12deg);
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0),
-    rgba(255, 247, 194, 0.2),
-    rgba(255, 255, 255, 0)
-  );
-  animation: paradiseShine 8.8s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.media-float {
-  animation: mediaBob 6.5s ease-in-out infinite;
 }
 
 .video-title {
@@ -597,46 +483,9 @@ main {
   animation-delay: 0.5s;
 }
 
-.timeline-card:nth-child(2),
-.scale-card:nth-child(2),
-.tool-card:nth-child(2),
-.practice-item:nth-child(2) {
-  animation-delay: 0.6s;
-}
-
-.timeline-card:nth-child(3),
-.scale-card:nth-child(3),
-.tool-card:nth-child(3),
-.practice-item:nth-child(3) {
-  animation-delay: 1.2s;
-}
-
-.timeline-card:nth-child(4),
-.scale-card:nth-child(4),
-.tool-card:nth-child(4),
-.practice-item:nth-child(4) {
-  animation-delay: 1.7s;
-}
-
-.tool-card:nth-child(5),
-.practice-item:nth-child(5) {
-  animation-delay: 2.2s;
-}
-
 @media (max-width: 768px) {
   .panel {
     padding: 1rem;
-  }
-}
-
-@keyframes floatOrb {
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
-  }
-
-  50% {
-    transform: translateY(18px) scale(1.06);
   }
 }
 
@@ -652,135 +501,9 @@ main {
   }
 }
 
-@keyframes heroSweep {
-  0%,
-  100% {
-    transform: translateX(0) rotate(14deg);
-    opacity: 0;
-  }
-
-  20% {
-    opacity: 0.5;
-  }
-
-  50% {
-    transform: translateX(380%) rotate(14deg);
-    opacity: 0.18;
-  }
-}
-
-@keyframes particleFloat {
-  0% {
-    transform: translateY(0px) scale(0.9);
-    opacity: 0;
-  }
-
-  18% {
-    opacity: 0.75;
-  }
-
-  100% {
-    transform: translateY(-58px) scale(1.05);
-    opacity: 0;
-  }
-}
-
-@keyframes cardBreathe {
-  0%,
-  100% {
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
-  }
-
-  50% {
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.11),
-      0 0 16px rgba(255, 255, 255, 0.04);
-  }
-}
-
-@keyframes stepGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 rgba(255, 164, 164, 0);
-  }
-
-  50% {
-    box-shadow: 0 0 10px rgba(255, 164, 164, 0.45);
-  }
-}
-
-@keyframes mediaBob {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes paradisePulse {
-  0%,
-  100% {
-    box-shadow:
-      0 18px 35px rgba(0, 0, 0, 0.34),
-      inset 0 0 0 1px rgba(255, 248, 216, 0.08);
-  }
-
-  50% {
-    box-shadow:
-      0 20px 40px rgba(0, 0, 0, 0.36),
-      0 0 24px rgba(236, 215, 136, 0.16),
-      inset 0 0 0 1px rgba(255, 248, 216, 0.18);
-  }
-}
-
-@keyframes paradiseShine {
-  0%,
-  100% {
-    transform: translateX(0) rotate(12deg);
-    opacity: 0;
-  }
-
-  24% {
-    opacity: 0.58;
-  }
-
-  58% {
-    transform: translateX(340%) rotate(12deg);
-    opacity: 0.08;
-  }
-}
-
-@keyframes emberPulse {
-  0%,
-  100% {
-    box-shadow: inset 0 0 0 1px rgba(255, 126, 126, 0.06);
-  }
-
-  50% {
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 126, 126, 0.15),
-      0 0 18px rgba(181, 47, 47, 0.15);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .animate-rise,
-  .ambient,
-  .hero-glint::before,
-  .floating-particles,
-  .particle,
-  .timeline-card,
-  .scale-card,
-  .tool-card,
-  .practice-item,
-  .timeline-step,
-  .video-card-hell,
-  .video-card-paradise,
-  .video-card-paradise::after,
-  .media-float {
+  .ambient {
     animation: none;
   }
 

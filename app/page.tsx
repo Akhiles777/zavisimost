@@ -180,16 +180,8 @@ export default function Home() {
     <div className="site-shell min-h-screen">
       <div className="ambient ambient-left" />
       <div className="ambient ambient-right" />
-      <div className="floating-particles" aria-hidden="true">
-        {Array.from({ length: 8 }).map((_, index) => (
-          <span
-            key={`particle-${index}`}
-            className={`particle particle-${index + 1}`}
-          />
-        ))}
-      </div>
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-8 md:px-10 md:py-12">
-        <header className="panel hero-panel hero-glint animate-rise">
+        <header className="panel hero-panel animate-rise">
           <p className="text-xs uppercase tracking-[0.28em] text-zinc-400">
             Личная система трезвости и дисциплины
           </p>
@@ -409,7 +401,7 @@ export default function Home() {
             возвращает фокус на вечность.
           </p>
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            <article className="video-card video-card-hell media-float">
+            <article className="video-card video-card-hell">
               <h3 className="video-title">Чтение о муках Ада</h3>
               <div className="video-frame-wrap">
                 <iframe
@@ -423,7 +415,7 @@ export default function Home() {
                 />
               </div>
             </article>
-            <article className="video-card video-card-paradise media-float">
+            <article className="video-card video-card-paradise">
               <h3 className="video-title paradise-title">Напоминание о Рае</h3>
               <p className="paradise-note">
                 Этот блок специально светлее: здесь акцент на надежде, милости и
