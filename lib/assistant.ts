@@ -1,4 +1,4 @@
-import { loadKnowledgeBase } from "./knowledge";
+import { buildKnowledgeContext } from "./knowledge";
 
 export const DEFAULT_OPENROUTER_MODEL =
   process.env.OPENROUTER_MODEL || "openrouter/free";
@@ -44,11 +44,12 @@ function buildProfileMemorySection(profileMemory?: string) {
   return `Ниже личная память о пользователе. Учитывай ее во всех ответах, если это уместно.\n\n${trimmed}`;
 }
 
-export async function buildAssistantSystemPrompt(profileMemory?: string) {
-  const knowledge = await loadKnowledgeBase();
-  const knowledgeSection = knowledge.isEmpty
-    ? "Локальная база знаний zav.txt пока пуста. Используй встроенную систему реабилитации и честно не выдумывай содержимое файла."
-    : `Ниже локальная база знаний пользователя. Это приоритетный материал, на который нужно опираться.\n\n${knowledge.text}`;
+export async function buildAssistantSystemPrompt(
+  profileMemory?: string,
+  latestUserMessage?: string,
+) {
+  const knowledge = await buildKnowledgeContext(latestUserMessage || "");
+  const knowledgeSection = `Ниже подобранная база знаний пользователя. Это приоритетный материал, на который нужно опираться в ответе. Если в источниках есть прямой ответ, следуй ему.\n\n${knowledge.text}`;
   const profileSection = buildProfileMemorySection(profileMemory);
 
   return `${assistantRules}\n\n${profileSection}\n\n${knowledgeSection}`;

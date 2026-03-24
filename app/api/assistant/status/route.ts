@@ -12,6 +12,7 @@ export async function GET() {
       exists: knowledge.exists,
       isEmpty: knowledge.isEmpty,
       size: knowledge.size,
+      sources: knowledge.sources,
     },
   });
 }

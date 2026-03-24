@@ -42,7 +42,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const systemPrompt = await buildAssistantSystemPrompt(body.profileMemory);
+  const latestUserMessage =
+    [...messages].reverse().find((message) => message.role === "user")?.content || "";
+  const systemPrompt = await buildAssistantSystemPrompt(
+    body.profileMemory,
+    latestUserMessage,
+  );
 
   const upstream = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
