@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Путь чистоты | Личная дисциплина",
+  title: "Сабр | Личный ассистент",
   description:
-    "Личный сайт-напоминание: дисциплина, духовная опора, протокол действий и путь к чистоте.",
+    "Личный AI-ассистент по дисциплине, восстановлению, ежедневным планам и поддержке.",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({
